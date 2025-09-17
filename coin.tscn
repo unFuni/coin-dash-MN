@@ -1,0 +1,83 @@
+[gd_scene load_steps=15 format=3 uid="uid://bvnwwq0uh6vmy"]
+
+[ext_resource type="Texture2D" uid="uid://cxdw3m5asiokm" path="res://assets/coin/coin-frame-10.png" id="2_ybu58"]
+[ext_resource type="Texture2D" uid="uid://bkjtyj60neirx" path="res://assets/coin/coin-frame-11.png" id="3_s5w7y"]
+[ext_resource type="Texture2D" uid="uid://cb50mdkldtxab" path="res://assets/coin/coin-frame-1.png" id="4_relgi"]
+[ext_resource type="Texture2D" uid="uid://ct8t0h2lvfg4" path="res://assets/coin/coin-frame-9.png" id="5_3gef1"]
+[ext_resource type="Texture2D" uid="uid://bxkuu2ntv31n1" path="res://assets/coin/coin-frame-8.png" id="6_4rshd"]
+[ext_resource type="Texture2D" uid="uid://bhdbx8ystc5oj" path="res://assets/coin/coin-frame-7.png" id="7_oechm"]
+[ext_resource type="Texture2D" uid="uid://diqe6nfhxihnt" path="res://assets/coin/coin-frame-6.png" id="8_x3tkn"]
+[ext_resource type="Texture2D" uid="uid://cx7boam4036md" path="res://assets/coin/coin-frame-5.png" id="9_huwo7"]
+[ext_resource type="Texture2D" uid="uid://wmvehgufc7x7" path="res://assets/coin/coin-frame-4.png" id="10_8np4n"]
+[ext_resource type="Texture2D" uid="uid://dd4w4tj4vdyt0" path="res://assets/coin/coin-frame-3.png" id="11_owu1u"]
+[ext_resource type="Texture2D" uid="uid://cenjroatmj55m" path="res://assets/coin/coin-frame-2.png" id="12_klycs"]
+
+[sub_resource type="GDScript" id="GDScript_uf4yh"]
+script/source = "extends Area2D
+var screensize = Vector2.ZERO
+func pickup():
+	$CollisionShape2D.set_deferred(\"disabled\", true)
+	##set_trans(Tween.TRANS_QUAD)
+	##tw.tween_property(self, \"scale\", scale * 3, 0.3)
+	##tw.tween_property(self, \"modulate:a\", 0.0, 0.3)
+	##await tw.finished
+	print(\"PICK_UP_COIN\")
+	queue_free()
+"
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_x0eq0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_ybu58")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_s5w7y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_relgi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_3gef1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_4rshd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_oechm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_x3tkn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_huwo7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_8np4n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_owu1u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_klycs")
+}],
+"loop": true,
+"name": &" shine",
+"speed": 12.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wc8wr"]
+radius = 19.2354
+
+[node name="Coin" type="Area2D" groups=["coins"]]
+script = SubResource("GDScript_uf4yh")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.4, 0.4)
+sprite_frames = SubResource("SpriteFrames_x0eq0")
+animation = &" shine"
+autoplay = " shine"
+frame_progress = 0.674622
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_wc8wr")

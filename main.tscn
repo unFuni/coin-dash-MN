@@ -1,0 +1,55 @@
+[gd_scene load_steps=12 format=3 uid="uid://ne7xgyk6g0y7"]
+
+[ext_resource type="Script" uid="uid://bxhgy85cqcrwi" path="res://main.gd" id="1_h2yge"]
+[ext_resource type="Texture2D" uid="uid://cxac0o732ypom" path="res://assets/grass.png" id="2_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://7kiwl63ao00r" path="res://powerup.tscn" id="2_4c57u"]
+[ext_resource type="PackedScene" uid="uid://bvnwwq0uh6vmy" path="res://coin.tscn" id="2_lquwl"]
+[ext_resource type="PackedScene" uid="uid://bavwpub54x2j" path="res://player.tscn" id="3_lquwl"]
+[ext_resource type="PackedScene" uid="uid://cffs5ol8k21s8" path="res://cactus.tscn" id="4_efxa6"]
+[ext_resource type="PackedScene" uid="uid://dky8bj4m6yaom" path="res://hud.tscn" id="5_lquwl"]
+[ext_resource type="AudioStream" uid="uid://bqqt71ye62w2b" path="res://assets/audio/Coin.wav" id="6_5vw27"]
+[ext_resource type="AudioStream" uid="uid://cl2mw88qukl3i" path="res://assets/audio/Level.wav" id="7_4c57u"]
+[ext_resource type="AudioStream" uid="uid://dv3gce0x05pnp" path="res://assets/audio/Powerup.wav" id="7_kek77"]
+[ext_resource type="AudioStream" uid="uid://bsn8n1indlqnr" path="res://assets/audio/EndSound.wav" id="8_4c57u"]
+
+[node name="Main" type="Node"]
+script = ExtResource("1_h2yge")
+powerup_scene = ExtResource("2_4c57u")
+coin_scene = ExtResource("2_lquwl")
+cactus_scene = ExtResource("4_efxa6")
+
+[node name="Background" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_1bvp3")
+stretch_mode = 1
+
+[node name="Player" parent="." instance=ExtResource("3_lquwl")]
+
+[node name="GameTimer" type="Timer" parent="."]
+
+[node name="HUD" parent="." instance=ExtResource("5_lquwl")]
+
+[node name="CoinSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_5vw27")
+
+[node name="LevelSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_4c57u")
+
+[node name="EndSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_4c57u")
+
+[node name="Powerup" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_kek77")
+
+[node name="PowerupTimer" type="Timer" parent="."]
+one_shot = true
+
+[connection signal="hurt" from="Player" to="." method="_on_player_hurt"]
+[connection signal="pickup" from="Player" to="." method="_on_player_pickup"]
+[connection signal="timeout" from="GameTimer" to="." method="_on_game_timer_timeout"]
+[connection signal="start_game" from="HUD" to="." method="_on_hud_start_game"]
+[connection signal="timeout" from="PowerupTimer" to="." method="_on_powerup_timer_timeout"]
